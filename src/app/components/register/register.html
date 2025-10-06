@@ -1,0 +1,72 @@
+<div class="register-container">
+  <mat-card class="register-card">
+    <h1 class="logo">BAJISHOP</h1>
+    <h2 class="subtitle">สร้างบัญชี</h2>
+
+    <form (submit)="onSubmit($event)" enctype="multipart/form-data">
+      <!-- Email -->
+      <mat-form-field appearance="outline" class="input-field">
+        <mat-label>อีเมล</mat-label>
+        <input matInput id="email" placeholder="Email" type="email" required />
+      </mat-form-field>
+
+      <!-- Username -->
+      <mat-form-field appearance="outline" class="input-field">
+        <mat-label>ชื่อผู้ใช้</mat-label>
+        <input
+          matInput
+          id="username"
+          placeholder="Username"
+          type="text"
+          required
+        />
+      </mat-form-field>
+
+      <!-- Password -->
+      <mat-form-field appearance="outline" class="input-field">
+        <mat-label>รหัสผ่าน</mat-label>
+        <input
+          matInput
+          id="password"
+          placeholder="Password"
+          type="password"
+          required
+        />
+      </mat-form-field>
+
+      <!-- File Upload -->
+      <div class="file-upload">
+        <label for="profile_image">โปรไฟล์</label>
+        <input
+          type="file"
+          id="profile_image"
+          accept="image/*"
+          (change)="onFileSelected($event)"
+        />
+      </div>
+
+      <!-- Preview -->
+      <div *ngIf="previewUrl" class="preview">
+        <p>รูปตัวอย่าง:</p>
+        <img [src]="previewUrl" width="120" height="120" />
+      </div>
+
+      <!-- Button -->
+      <button
+        mat-raised-button
+        color="primary"
+        class="submit-btn"
+        type="submit"
+      >
+        สร้างบัญชีตอนนี้
+      </button>
+    </form>
+
+    <div class="login-link">
+      มีบัญชีแล้วหรือยัง?
+      <a (click)="goToLogin()">ล็อกอิน</a>
+    </div>
+
+    <p [style.color]="messageColor" class="message">{{ message }}</p>
+  </mat-card>
+</div>

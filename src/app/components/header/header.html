@@ -1,0 +1,44 @@
+<mat-toolbar class="header-toolbar">
+  <!-- โลโก้ -->
+  <div class="logo">
+ <img src="assets/image/logo.jpeg" alt="BAJISHOP" />
+    <span class="logo-text">BAJISHOP</span>
+  </div>
+
+  <!-- เมนูหลัก -->
+  <div class="main-menu">
+    <button mat-button class="menu-btn">หน้าหลัก</button>
+
+    <!-- หมวดหมู่ -->
+    <div class="dropdown">
+      <button mat-button class="menu-btn" (click)="toggleCategory()">หมวดหมู่ ▼</button>
+      <div class="dropdown-menu" *ngIf="showCategory">
+        <button mat-menu-item>Action</button>
+        <button mat-menu-item>RPG</button>
+        <button mat-menu-item>Sport</button>
+        <button mat-menu-item>Open World</button>
+        <button mat-menu-item>FPS</button>
+      </div>
+    </div>
+
+    <button mat-button class="menu-btn">คลัง</button>
+  </div>
+
+  <!-- Spacer -->
+  <span class="spacer"></span>
+
+ <div class="profile" (click)="toggleProfileMenu()">
+  <span class="money">{{ user?.money || '$0' }}</span>
+  <img [src]="profileImage" alt="profile" class="avatar" />
+  <span class="username">{{ user?.username || 'Guest' }}</span>
+  <span class="arrow">▼</span>
+
+  <div class="profile-menu" *ngIf="showProfileMenu">
+    <button mat-menu-item (click)="goToEditProfile()">แก้ไขโปรไฟล์</button>
+    <button mat-menu-item>ตะกร้าสินค้า</button>
+    <button mat-menu-item>ประวัติการเติม</button>
+    <button mat-menu-item>ประวัติการซื้อ</button>
+    <button mat-menu-item (click)="logout()">ออกจากระบบ</button>
+  </div>
+</div>
+</mat-toolbar>

@@ -1,0 +1,36 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <h1 class="logo">BAJISHOP</h1>
+
+    <!-- Form Login -->
+    <form (submit)="onSubmit($event)">
+      <!-- Username -->
+      <mat-form-field appearance="outline" class="input-field">
+        <mat-label>ชื่อผู้ใช้</mat-label>
+        <input matInput id="username" placeholder="กรอกชื่อผู้ใช้" required>
+        <mat-error>กรุณากรอกชื่อผู้ใช้</mat-error>
+      </mat-form-field>
+
+      <!-- Password -->
+      <mat-form-field appearance="outline" class="input-field">
+        <mat-label>รหัสผ่าน</mat-label>
+        <input matInput id="password" type="password" placeholder="กรอกรหัสผ่าน" required>
+        <mat-error>กรุณากรอกรหัสผ่าน</mat-error>
+      </mat-form-field>
+
+      <!-- Submit Button -->
+      <button mat-raised-button color="primary" class="login-btn" type="submit">
+        เข้าสู่ระบบ
+      </button>
+    </form>
+
+    <!-- Message -->
+    <p class="message" [style.color]="messageColor">{{ message }}</p>
+
+    <!-- Link to Register -->
+    <p class="register-text">
+      ยังไม่มีบัญชี? 
+      <a (click)="goToRegister()" style="cursor:pointer; text-decoration: underline;">สร้างบัญชีตอนนี้</a>
+    </p>
+  </mat-card>
+</div>

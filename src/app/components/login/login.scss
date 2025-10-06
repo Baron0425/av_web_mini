@@ -1,0 +1,87 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #1f1f1f;
+
+  /* ✅ ซ่อน * ของ required ทั้ง Material รุ่นเก่าและรุ่นใหม่ */
+  ::ng-deep .mat-form-field-required-marker,
+  ::ng-deep .mdc-floating-label__required {
+    display: none !important;
+  }
+
+  .login-card {
+    width: 400px;
+    background-color: #0e0e0e;
+    padding: 40px 50px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+
+    .logo {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      color: white;
+      font-size: 36px;
+      margin-bottom: 40px;
+      letter-spacing: 1px;
+    }
+
+    .input-field {
+      width: 100%;
+      margin-bottom: 20px;
+
+      mat-label {
+        color: white;
+      }
+
+      input {
+        color: white;
+      }
+    }
+
+    .login-btn {
+      background-color: #f5e135;
+      color: black;
+      font-weight: 800;
+      width: 100%;
+      height: 50px;
+      font-size: 18px;
+      border-radius: 5px;
+      margin-top: 10px;
+      border: none;
+      transition: all 0.2s ease-in-out;
+
+      &:hover {
+        background-color: #ffed4b;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(255, 255, 0, 0.2);
+      }
+    }
+
+    .message {
+      margin-top: 10px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .register-text {
+      margin-top: 20px;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+
+      a {
+        color: #f5e135;
+        text-decoration: none;
+        cursor: pointer;
+        font-weight: 800;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}

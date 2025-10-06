@@ -1,0 +1,123 @@
+.home-container {
+  background-color: #1a1a1a;
+  min-height: 100vh;
+  padding: 60px 20px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Segoe UI", sans-serif;
+
+  /* ปุ่มออกจากระบบ */
+  .logout-section {
+    align-self: flex-start;
+    margin-left: 60px;
+    margin-bottom: 30px;
+
+    button {
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 10px 22px;
+      background-color: #ff4b4b;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(255, 75, 75, 0.4);
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: #ff6b6b;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(255, 75, 75, 0.5);
+      }
+    }
+  }
+
+  /* การ์ดโปรไฟล์ */
+  .home-card {
+    background-color: #111;
+    border-radius: 14px;
+    padding: 40px 50px;
+    width: 90%;
+    max-width: 480px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+
+
+    h2 {
+      color: #ffd700;
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+    }
+
+    img {
+      display: block;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      border: 3px solid #ffd700;
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    p {
+      color: #ccc;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+  }
+
+  /* เฉพาะแอดมิน ใช้กรอบทองเข้ม */
+  .home-card.admin {
+    border: 1px solid rgba(255, 215, 0, 0.2);
+
+    h2 {
+      color: #ffd700;
+    }
+  }
+
+  /* เฉพาะผู้ใช้ ใช้โทนเขียว */
+  .home-card.user {
+    border: 1px solid rgba(0, 200, 150, 0.2);
+
+    h2 {
+      color: #00c896;
+      text-shadow: 0 0 10px rgba(0, 200, 150, 0.4);
+    }
+
+    img {
+      border-color: #00c896;
+      box-shadow: 0 0 12px rgba(0, 200, 150, 0.4);
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    padding: 30px 15px;
+
+    .logout-section {
+      align-self: center;
+      margin: 0 0 25px 0;
+
+      button {
+        font-size: 14px;
+        padding: 8px 18px;
+      }
+    }
+
+    .home-card {
+      padding: 30px 25px;
+
+      h2 {
+        font-size: 20px;
+      }
+
+      p {
+        font-size: 14px;
+      }
+    }
+  }
+}
